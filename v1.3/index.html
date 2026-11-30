@@ -1,0 +1,362 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8f3ef"><title>AMORA 1.3 — Focused Discovery</title>
+<style>
+:root{--wine:#54283e;--rose:#b77b89;--cream:#f8f3ef;--paper:#fffdfa;--ink:#32242b;--muted:#8d7b81;--line:#eadeda}*{box-sizing:border-box}body{margin:0;background:#eee7e3;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.app{max-width:460px;min-height:100vh;margin:auto;background:var(--cream);padding:14px 17px 100px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.brand{font:600 23px Georgia;letter-spacing:3px;color:var(--wine)}.mark{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:50%;background:linear-gradient(145deg,#dcb9b6,#704157);color:white;font:22px Georgia}.view{display:none}.view.active{display:block;animation:fade .2s}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}h1{font:500 34px/1.08 Georgia;color:var(--wine);margin:10px 0}h2{font:500 21px Georgia;color:var(--wine);margin:0}h3{font:500 19px Georgia;color:var(--wine)}.eyebrow{font-size:9px;letter-spacing:2px;font-weight:800;color:var(--rose)}.muted{font-size:12px;line-height:1.6;color:var(--muted)}.tiny{font-size:10px;color:var(--muted)}.panel,.person{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:15px;margin:12px 0}.field{display:block;margin:11px 0}.field span{display:block;font-size:10px;font-weight:750;color:#785d69;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffaf7;font:13px -apple-system,sans-serif;color:var(--ink)}.field textarea{min-height:75px}.btn{border:0;border-radius:30px;background:var(--wine);color:white;padding:12px 16px;font-size:11px;font-weight:750}.btn.soft{background:#f1e2e1;color:var(--wine)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--wine)}.btn.full{width:100%}.linkbtn{border:0;background:none;color:var(--rose);font-size:11px;font-weight:750;padding:10px}.notice{padding:11px;border-radius:12px;background:#f5e9e6;color:#714b5d;font-size:11px;line-height:1.5;margin:10px 0}.person{padding:0;overflow:hidden}.portrait{height:180px;display:flex;align-items:end;padding:15px;background:linear-gradient(145deg,#e7c8c1,#b77b89 55%,#54283e);color:white;position:relative}.portrait:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#24151d99,transparent 75%)}.portrait b,.portrait small{position:relative;z-index:1}.portrait b{font:26px Georgia}.portrait small{display:block;font-size:10px;margin-top:4px}.personbody{padding:13px}.tags span{display:inline-block;margin:3px;padding:6px 9px;border-radius:30px;background:#f4e8e5;color:#826474;font-size:9px}.actions{display:flex;gap:8px;margin-top:10px}.actions button{flex:1}.row{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e9c9c4,#a36c80);color:white;font:16px Georgia;overflow:hidden;flex:none}.avatar img{width:100%;height:100%;object-fit:cover}.row .info{flex:1}.row b{font:15px Georgia;color:var(--wine)}.row p{font-size:10px;color:var(--muted);margin:4px 0}.empty{text-align:center;padding:25px;color:var(--muted)}.chatbubble{max-width:82%;padding:11px 13px;border-radius:16px;background:#f1e4e2;color:#654657;font-size:12px;margin:8px 0}.chatbubble.me{margin-left:auto;background:var(--wine);color:white}.chatinput{display:flex;gap:7px;position:sticky;bottom:70px;background:var(--cream);padding:9px 0}.chatinput input{flex:1;min-width:0;border:1px solid var(--line);border-radius:25px;padding:12px;background:white}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(460px,100%);display:flex;justify-content:space-around;background:#fffdfbed;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:10px 2px calc(10px + env(safe-area-inset-bottom))}.nav{border:0;background:none;color:#a4949a;font-size:9px}.nav span{display:block;font-size:19px;margin-bottom:3px}.nav.on{color:var(--wine)}.status{font-size:10px;color:var(--muted);padding:7px 0}.status.ok{color:#397d60}.status.err{color:#a34552}.topactions{display:flex;gap:8px;align-items:center}@media(min-width:600px){body{padding:20px 0}.app{border-radius:25px;overflow:hidden}}
+.app{padding-top:calc(14px + env(safe-area-inset-top))}.discover-tools{background:linear-gradient(145deg,#fffdfa,#f4e7e4);border:1px solid var(--line);border-radius:20px;padding:13px;margin:15px 0}.searchbox{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:30px;background:#fff;font-size:12px;color:var(--ink);outline:none}.searchbox:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--rose);box-shadow:0 0 0 3px #b77b891a}.filterrow{display:flex;gap:7px;margin-top:9px}.filterrow select{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:10px;color:var(--ink)}.member-count{font-size:10px;color:var(--muted);margin:11px 2px}.person{box-shadow:0 9px 24px #54283e0b}.matchhint{background:#fbf1ef;border-radius:12px;padding:9px 11px;margin-top:10px;color:#785568;font-size:10px;line-height:1.45}.empty-card{padding:25px 17px;border:1px dashed #d9c4c3;border-radius:18px;text-align:center;background:#fffaf7}.empty-card strong{display:block;font:28px Georgia;color:var(--rose);margin-bottom:8px}.pill-status{display:inline-block;padding:5px 9px;border-radius:30px;background:#f1e3e1;color:#75475b;font-size:9px}
+
+/* AMORA 0.9.9 — Premium mobile-first visual system */
+:root{--wine:#51243d;--wine2:#71334f;--rose:#c58b98;--cream:#fbf7f4;--paper:#fffefd;--ink:#30232b;--muted:#8d7b82;--line:#eee2df;--blush:#f7e9e8;--shadow:0 14px 38px rgba(74,35,56,.08)}
+html{background:var(--cream);scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 85% 0%,#f1dfe0 0,transparent 34%),var(--cream);color:var(--ink);font-size:16px;-webkit-font-smoothing:antialiased}
+.app{width:100%;max-width:520px;min-height:100svh;padding:calc(18px + env(safe-area-inset-top)) 20px calc(112px + env(safe-area-inset-bottom));background:transparent}
+header{position:sticky;top:0;z-index:20;margin:calc(-1 * (18px + env(safe-area-inset-top))) -20px 24px;padding:calc(14px + env(safe-area-inset-top)) 20px 13px;background:rgba(251,247,244,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(234,218,222,.7)}
+.brand{font:700 22px Georgia,serif;letter-spacing:3.5px}
+.mark{width:38px;height:38px;margin-right:9px;font-size:24px;box-shadow:0 5px 16px #70415730}
+.view.active{animation:fade .24s ease}
+h1{font:500 clamp(36px,9vw,43px)/1.04 Georgia,serif;letter-spacing:-1.2px;margin:13px 0 12px;color:var(--wine)}
+h2{font:500 25px/1.15 Georgia,serif;letter-spacing:-.3px}
+h3{font:500 22px Georgia,serif}
+.eyebrow{font-size:10px;letter-spacing:2.4px;font-weight:800;color:#ad7181}
+.muted{font-size:15px;line-height:1.65;color:#88777e}
+.tiny{font-size:12px;line-height:1.5;color:var(--muted)}
+.panel{background:rgba(255,254,253,.96);border:1px solid #eddfdc;border-radius:25px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+.field{margin:16px 0}
+.field span{font-size:13px;font-weight:700;color:#765b67;margin-bottom:8px}
+.field input,.field textarea,.field select{width:100%;min-height:52px;padding:14px 16px;border:1px solid #e9ddda;border-radius:16px;background:#fffaf8;font:16px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:110px;line-height:1.5}
+.field input:focus,.field textarea:focus,.field select:focus,.searchbox:focus{outline:none;border-color:#bd8492;box-shadow:0 0 0 4px #bd84921c}
+.btn{min-height:48px;padding:13px 18px;border:0;border-radius:16px;background:linear-gradient(135deg,#65304b,#482039);color:white;font-size:14px;font-weight:750;letter-spacing:.1px;box-shadow:0 7px 17px #54283e20;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98);filter:brightness(.96)}
+.btn.soft{background:#f5e7e6;color:#713c53;box-shadow:none}
+.btn.ghost{background:#fffaf8;border:1px solid #e9d9d8;color:#67354e;box-shadow:none}
+.btn.full{width:100%;min-height:52px}
+.linkbtn{font-size:13px;padding:12px;color:#a76e80}
+.notice{padding:15px 16px;border-radius:17px;background:linear-gradient(135deg,#f8ecea,#f4e5e5);color:#795765;font-size:13px;line-height:1.6;margin:16px 0}
+.row{gap:13px;padding:14px 0}
+.row b{font:500 18px Georgia,serif}
+.row p{font-size:12px;line-height:1.5}
+.avatar{width:50px;height:50px;font-size:19px}
+.discover-tools{background:rgba(255,254,253,.94);border:1px solid #ecdfdc;border-radius:23px;padding:16px;margin:20px 0 15px;box-shadow:var(--shadow)}
+.searchbox{min-height:50px;padding:14px 17px;border:1px solid #e9ddda;border-radius:16px;background:#fff;font-size:15px}
+.filterrow{gap:9px;margin-top:11px}
+.filterrow select{min-height:47px;min-width:0;padding:11px 10px;border:1px solid #e9ddda;border-radius:14px;background:#fff;font-size:13px;color:var(--ink)}
+.member-count{font-size:13px;font-weight:650;color:#927c84;margin:15px 3px}
+.pill-status{padding:8px 12px;border-radius:30px;background:#f4e5e5;color:#79465b;font-size:12px;font-weight:650}
+.person{margin:16px 0 22px;border:1px solid #ecdfdc;border-radius:25px;background:#fffefd;box-shadow:0 15px 34px rgba(74,35,56,.09)}
+.portrait{height:245px;padding:20px;background:linear-gradient(145deg,#e6c8c4 0%,#bb8794 48%,#54283e 100%)}
+.portrait:before{background:linear-gradient(0deg,#24151ddd 0%,#24151d20 65%,transparent 100%)}
+.portrait b{font:30px/1.1 Georgia,serif;letter-spacing:-.4px}
+.portrait small{font-size:13px;margin-top:8px;color:#fff}
+.personbody{padding:17px}
+.personbody>.muted{font-size:14px;line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{margin:0;padding:7px 11px;border-radius:30px;background:#f7eeec;color:#80596b;font-size:12px}
+.matchhint{padding:12px 14px;margin-top:14px;border-radius:15px;background:#fbf2f0;color:#80576a;font-size:13px;line-height:1.5}
+.actions{gap:8px;margin-top:15px}
+.actions button{min-width:0;min-height:44px;padding:10px 8px;border-radius:14px;font-size:12px}
+.empty,.empty-card{font-size:14px;line-height:1.6}
+.empty-card{padding:34px 20px;border:1px dashed #d9c4c3;border-radius:22px;background:#fffaf8}
+.empty-card strong{font-size:36px}
+.chatbubble{max-width:84%;padding:13px 16px;border-radius:19px;font-size:14px;line-height:1.5;box-shadow:0 3px 12px #54283e0a}
+.chatbubble.me{border-bottom-right-radius:6px}
+.chatbubble:not(.me){border-bottom-left-radius:6px}
+.chatinput{position:sticky;bottom:calc(78px + env(safe-area-inset-bottom));z-index:5;gap:9px;padding:12px 0;background:linear-gradient(180deg,transparent,var(--cream) 24%)}
+.chatinput input{min-height:50px;min-width:0;padding:13px 17px;border:1px solid #e8dcd9;border-radius:25px;font-size:15px;background:#fff;box-shadow:0 4px 14px #54283e0a}
+.chatinput .btn{min-width:62px;border-radius:25px}
+.status{font-size:13px;line-height:1.5;padding:9px 1px}
+nav{width:min(520px,100%);padding:11px 8px calc(11px + env(safe-area-inset-bottom));background:rgba(255,254,253,.94);border-top:1px solid #eadeda;box-shadow:0 -8px 30px rgba(74,35,56,.07)}
+.nav{flex:1;min-height:48px;font-size:11px;font-weight:650;color:#a18e95;padding:3px 2px}
+.nav span{font-size:21px;margin-bottom:4px}
+.nav.on{color:var(--wine)}
+#signOut{min-height:40px;padding:9px 14px;border-radius:22px;font-size:12px}
+#auth .panel{padding:22px;margin-top:20px}
+#auth .row{align-items:center}
+#authTitle{font-size:27px}
+#authSubmit{margin-top:7px}
+#profile .panel{padding:19px}
+#profile .field input[type=file]{padding:11px;font-size:13px}
+#momentBody{font:15px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}
+#momentFeed .panel{padding:18px 19px}
+#momentFeed .panel>b{font:600 16px Georgia,serif;color:var(--wine)}
+#chatMessages{padding:16px 0;min-height:280px}
+#chatTitle{font-size:26px;margin:10px 0}
+@media(min-width:600px){body{padding:0}.app{max-width:520px}.nav{max-width:520px}}
+@media(max-width:360px){.app{padding-left:15px;padding-right:15px}.filterrow select{font-size:11px;padding:9px 6px}.actions{gap:5px}.actions button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* v0.9.11 real member photo cards */
+.person{overflow:hidden}
+.portrait{height:clamp(290px,82vw,390px);min-height:290px;position:relative;display:flex;align-items:flex-end;isolation:isolate;padding:20px;background:linear-gradient(145deg,#e7c8c1,#b77b89 55%,#54283e)}
+.portrait-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;z-index:-2}
+.portrait-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff8}
+.portrait-placeholder span{font:72px Georgia;color:#fff9}
+.portrait-placeholder small{font-size:10px;letter-spacing:3px;font-weight:700}
+.portrait:before{z-index:-1;background:linear-gradient(0deg,#1b101be8 0%,#24151d70 32%,transparent 72%)}
+.portrait-caption{position:relative;z-index:1;width:100%;color:white}
+.portrait-caption b{display:block;font:32px/1.1 Georgia,serif;letter-spacing:-.5px}
+.portrait-caption small{display:block;font-size:13px;margin-top:8px;color:#fff}
+@media(min-width:430px){.portrait{height:360px}}
+
+/* AMORA 1.0 — Story-led experience */
+.daily-prompt-card{position:relative;overflow:hidden;margin:22px 0 30px;padding:22px 21px 20px;border-radius:26px;background:linear-gradient(145deg,#5a2944 0%,#713b55 55%,#a16c7d 100%);color:#fff;box-shadow:0 18px 38px #54283e24}
+.daily-prompt-card:after{content:"♡";position:absolute;right:14px;top:24px;font:110px Georgia;color:#ffffff12;line-height:1}
+.prompt-top{position:relative;z-index:1;display:flex;align-items:center;gap:9px;font-size:10px;letter-spacing:2px;font-weight:800;color:#f4dce3}
+.prompt-spark{font-size:18px;color:#f1c8d2}
+.daily-question{position:relative;z-index:1;max-width:290px;font:27px/1.2 Georgia,serif;letter-spacing:-.4px;margin:20px 0 22px;color:white}
+.prompt-cta{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;min-width:205px;background:#fff;color:#592a43;box-shadow:none}
+.discover-heading{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:8px 0 14px}
+.discover-heading h2{font-size:25px;margin-top:6px}
+.discover-heading .pill-status{font-size:10px;white-space:nowrap}
+.discover-tools{margin:0 0 16px;padding:13px 15px;border:1px solid var(--line);border-radius:17px;background:#fffdfb}
+.discover-tools summary{font-size:13px;font-weight:700;color:#78586a;cursor:pointer;padding:3px}
+.discover-tools[open] summary{margin-bottom:13px}
+.story-prompt{padding:22px;background:linear-gradient(145deg,#f7e9e7,#fffaf7);border-color:#efdfdc}
+.story-prompt h2{font:25px/1.25 Georgia,serif;margin:13px 0;color:var(--wine)}
+.story-compose{padding:18px}
+.compose-label{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.compose-avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#f4e4e4;color:#74425a;font-size:24px}
+.compose-label b{font:600 15px Georgia,serif;color:var(--wine)}
+.compose-label p{margin:5px 0 0}
+#momentBody{display:block;width:100%;min-height:130px;resize:vertical;border:1px solid #eadbd8;border-radius:17px;padding:15px;background:#fffaf8;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}
+#momentBody:focus{outline:none;border-color:#bd8492;box-shadow:0 0 0 4px #bd84921c}
+.compose-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.compose-footer .btn{min-height:44px;padding:11px 15px}
+.feed-heading{margin:28px 2px 14px}
+.feed-heading h2{font-size:24px;margin-top:6px}
+.story-card{padding:19px 18px;margin:14px 0;border-radius:22px;background:#fffefd;border:1px solid #eddfdc;box-shadow:0 10px 28px #54283e0b}
+.story-author{display:flex;align-items:center;gap:11px}
+.story-author .avatar{width:43px;height:43px}
+.story-author b{font:600 15px Georgia,serif;color:var(--wine)}
+.story-author .tiny{display:block;margin-top:3px}
+.story-body{font:18px/1.55 Georgia,serif;color:#493541;margin:17px 0 15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.story-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid #f0e7e4}
+.story-footer .btn{min-height:39px;padding:9px 13px;font-size:12px}
+.story-prompt-label{display:inline-flex;padding:6px 10px;border-radius:20px;background:#f8eded;color:#976779;font-size:10px;font-weight:700;letter-spacing:.6px;margin-bottom:8px}
+.story-photo{width:43px;height:43px;border-radius:50%;object-fit:cover}
+@media(max-width:380px){.discover-heading{align-items:start;flex-direction:column}.daily-question{font-size:25px}.compose-footer{align-items:stretch;flex-direction:column}.compose-footer .btn{width:100%}}
+
+.request-card{padding:15px;margin:12px 0;border:1px solid #eadeda;border-radius:18px;background:#fffaf8}
+.request-card b{font:600 16px Georgia,serif;color:var(--wine)}
+.request-card p{margin:6px 0}
+.request-card .btn{margin-top:9px}
+#chatStatus{min-height:22px;padding:7px 2px}
+#chatStatus.err{color:#a34d60}
+#chatStatus.ok{color:#547c63}
+</style></head><body><main class="app"><header><div><span class="mark">♡</span><span class="brand">AMORA</span></div><div class="topactions"><button class="btn ghost" id="signOut" style="display:none" onclick="logout()">Đăng xuất</button></div></header>
+<section id="auth" class="view active"><div class="eyebrow">THE ART OF REAL CONNECTION</div><h1>Gặp gỡ bằng<br>sự chân thành.</h1><p class="muted">Tạo tài khoản AMORA để bắt đầu xây dựng hồ sơ và gặp gỡ thành viên thật.</p><div class="panel"><div class="row" style="justify-content:space-between"><h2 id="authTitle">Tạo tài khoản</h2><button class="linkbtn" id="toggleAuth">Đã có tài khoản?</button></div><div id="signupFields"><label class="field"><span>Tên hiển thị</span><input id="name" maxlength="40" placeholder="Tên bạn muốn mọi người gọi"></label></div><label class="field"><span>Email</span><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label><label class="field"><span>Mật khẩu</span><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="Ít nhất 8 ký tự"></label><button class="btn full" id="authSubmit" type="button">Tạo tài khoản AMORA</button><button class="btn ghost full" id="resendConfirm" type="button" style="display:none;margin-top:8px" >Gửi lại email xác minh</button><div id="authStatus" class="status"></div><div class="notice">AMORA 0.9 đang thử nghiệm. Không sử dụng mật khẩu trùng với tài khoản quan trọng khác. Email có thể cần xác minh trước khi đăng nhập.</div></div></section>
+<section id="discover" class="view">
+<div class="eyebrow">AMORA · MEANINGFUL CONNECTION</div>
+<h1>Gặp nhau từ<br>những điều chân thật.</h1>
+<p class="muted">Không cần vuốt chọn. Hãy bắt đầu bằng một câu chuyện, một giá trị chung hoặc một điều bạn thật sự muốn biết.</p>
+<div class="discover-heading"><div><div class="eyebrow">PEOPLE WITH YOUR RHYTHM</div><h2>Người có thể đồng điệu</h2></div><span class="pill-status">♡ Chọn bằng thấu hiểu</span></div>
+<details class="discover-tools"><summary>Tìm kiếm & bộ lọc thành viên</summary><input class="searchbox" id="memberSearch" placeholder="Tìm theo tên hoặc giới thiệu..." oninput="loadMembers()"><div class="filterrow"><select id="cityFilter" onchange="loadMembers()"><option value="">Tất cả khu vực</option><option>Đồng Nai</option><option>TP. Hồ Chí Minh</option><option>Bình Dương</option><option>Cần Thơ</option><option>Hà Nội</option></select><select id="goalFilter" onchange="loadMembers()"><option value="">Mọi mục tiêu</option><option value="serious">Nghiêm túc</option><option value="exploring">Tìm hiểu</option><option value="friendship">Kết bạn</option></select></div><button class="btn ghost full" style="margin-top:10px" onclick="resetDiscovery()">Đặt lại bộ lọc</button></details>
+<div class="member-count" id="memberCount">Đang tìm những người phù hợp...</div><div id="memberList" class="empty">Đang tải thành viên...</div>
+</section>
+<section id="profile" class="view"><div class="eyebrow">YOUR AMORA PROFILE</div><h1>Câu chuyện<br>của bạn.</h1><div class="panel"><div class="row"><div class="avatar" id="avatar">A</div><div class="info"><b id="profileLabel">Hồ sơ của bạn</b><p class="tiny">Ảnh được lưu trong kho riêng của AMORA</p></div></div><label class="field"><span>Ảnh đại diện</span><input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"></label><label class="field"><span>Tên hiển thị</span><input id="displayName" maxlength="40"></label><label class="field"><span>Ngày sinh (chỉ dành cho người từ 18 tuổi)</span><input id="birthDate" type="date"></label><label class="field"><span>Thành phố</span><input id="profileCity" maxlength="80" placeholder="Đồng Nai"></label><label class="field"><span>Giới thiệu</span><textarea id="bio" maxlength="500" placeholder="Một chút về bạn..."></textarea></label><label class="field"><span>Mục tiêu kết nối</span><select id="goal"><option value="serious">Mối quan hệ nghiêm túc</option><option value="exploring">Tìm hiểu tự nhiên</option><option value="friendship">Kết bạn trước</option></select></label><label class="field"><span>Sở thích, phân cách bằng dấu phẩy</span><input id="interests" maxlength="300" placeholder="Du lịch, Cà phê, Sách"></label><button class="btn full" onclick="saveProfile()">Lưu hồ sơ trực tuyến</button><div id="profileStatus" class="status"></div></div><div class="panel"><h2>Quyền riêng tư</h2><p class="muted">Hồ sơ có thể được hiển thị cho thành viên đã đăng nhập. Bạn có thể tắt khả năng khám phá.</p><button class="btn ghost full" onclick="toggleDiscoverable()">Bật / tắt hiển thị hồ sơ</button><div id="privacyStatus" class="status"></div></div></section>
+<section id="connections" class="view"><div class="eyebrow">MUTUAL CONNECTIONS</div><h1>Kết nối<br>hai chiều.</h1><div class="panel"><h2>Lời quan tâm bạn nhận được</h2><p class="tiny">Khi ai đó quan tâm bạn, lời mời sẽ xuất hiện tại đây.</p><div id="receivedList" class="empty">Đang kiểm tra...</div></div><div class="panel"><h2>Lời quan tâm đã gửi</h2><div id="sentList" class="empty">Chưa có dữ liệu.</div></div><div class="panel"><h2>Đã kết nối</h2><div id="matchList" class="empty">Chưa có kết nối.</div></div></section>
+<section id="inbox" class="view"><div class="eyebrow">PRIVATE CONVERSATIONS</div><h1>Những cuộc<br>trò chuyện.</h1><div class="panel"><div id="inboxList" class="empty">Chỉ có thể trò chuyện sau khi hai người cùng quan tâm.</div></div></section>
+<section id="chat" class="view"><button class="linkbtn" onclick="go('inbox')">← Hộp thư</button><h2 id="chatTitle">Trò chuyện</h2><div id="chatMessages" style="padding:12px 0;min-height:250px"></div><div id="chatStatus" class="status" aria-live="polite"></div><div class="chatinput"><input id="chatBody" maxlength="2000" placeholder="Viết lời nhắn..."><button class="btn" onclick="sendMessage()">Gửi</button></div><div class="tiny">Tin nhắn chỉ dành cho hai thành viên trong kết nối.</div></section>
+<section id="moments" class="view">
+<div class="eyebrow">AMORA · STORIES THAT MATTER</div><h1>Một câu chuyện<br>có thể mở lối.</h1><p class="muted">Chia sẻ suy nghĩ thật. Có thể ai đó đang chờ nghe đúng điều bạn muốn nói.</p>
+<div class="story-prompt panel"><span class="eyebrow">CÂU HỎI GỢI MỞ HÔM NAY</span><h2 id="storyPrompt">Điều giản dị nào luôn khiến bạn vui trong một ngày bình thường?</h2><p class="tiny">Không cần viết hay. Chỉ cần là chính bạn.</p></div>
+<div class="story-compose panel"><div class="compose-label"><span class="compose-avatar">♡</span><div><b>Chia sẻ điều bạn đang nghĩ</b><p class="tiny">Một câu chuyện chân thành có thể tạo nên kết nối.</p></div></div><textarea id="momentBody" maxlength="1000" placeholder="Mình muốn kể rằng..." ></textarea><div class="compose-footer"><span class="tiny">Tối đa 1.000 ký tự</span><button class="btn" onclick="publishMoment()">Chia sẻ câu chuyện</button></div><div id="momentStatus" class="status"></div></div>
+<div class="feed-heading"><div class="eyebrow">COMMUNITY STORIES</div><h2>Những điều mọi người muốn kể</h2></div><div id="momentFeed"></div></section>
+</main><nav id="nav" style="display:none"><button class="nav on" data-id="discover" onclick="go('discover')"><span>✦</span>Đồng điệu</button><button class="nav" data-id="moments" onclick="go('moments')"><span>✧</span>Câu chuyện</button><button class="nav" data-id="connections" onclick="go('connections')"><span>♡</span>Kết nối</button><button class="nav" data-id="inbox" onclick="go('inbox')"><span>☏</span>Trò chuyện</button><button class="nav" data-id="profile" onclick="go('profile')"><span>◉</span>Tôi</button></nav></main>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  function show(msg,kind){
+    const box=$('authStatus');
+    if(box){box.textContent=msg;box.className='status '+(kind||'');}
+  }
+  $('toggleAuth')?.addEventListener('click',function(){
+    if(typeof window.toggleAuth==='function') window.toggleAuth();
+    else show('Ứng dụng chưa khởi tạo xong. Hãy tải lại trang; nếu vẫn lỗi, gửi ảnh màn hình cho AMORA.', 'err');
+  });
+  $('authSubmit')?.addEventListener('click',async function(){
+    const btn=this;
+    btn.disabled=true;
+    const old=btn.textContent;
+    btn.textContent='Đang kết nối...';
+    show('Đang kiểm tra dịch vụ đăng nhập...');
+    try{
+      if(typeof window.submitAuth!=='function'){
+        show('Lỗi khởi tạo AMORA: chức năng đăng nhập chưa được nạp. Hãy tải lại trang và thử lại.', 'err');
+        return;
+      }
+      await window.submitAuth();
+    }catch(e){
+      show('Lỗi khi gửi yêu cầu: '+(e&&e.message?e.message:'Không xác định'), 'err');
+    }finally{
+      btn.disabled=false;
+      btn.textContent=old;
+    }
+  });
+  $('resendConfirm')?.addEventListener('click',async function(){
+    try{
+      if(typeof window.resendConfirmation==='function') await window.resendConfirmation();
+      else show('Chức năng gửi lại email chưa sẵn sàng.','err');
+    }catch(e){show('Không gửi được email: '+(e.message||'Lỗi không xác định'),'err');}
+  });
+})();
+</script>
+<script src="https://unpkg.com/@supabase/supabase-js@2.50.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(async function(){
+try {
+if(!window.supabase || typeof window.supabase.createClient!=='function') throw new Error('Không tải được thư viện Supabase từ CDN.');
+const SUPABASE_URL='https://uzqmfeejniljcbxqdgra.supabase.co';
+const SUPABASE_KEY='sb_publishable_oSXtyTzi7idGzb9w0l98Ng_TRL2OAbk';
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let session=null,me=null,authMode='signup',activeMatch=null,activeChannel=null,pendingEmail='';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function status(id,msg,kind=''){const e=$(id);if(e){e.textContent=msg;e.className='status '+kind}}
+
+const dailyPrompts=[
+'Điều giản dị nào luôn khiến bạn vui trong một ngày bình thường?',
+'Bạn trân trọng nhất điều gì trong một mối quan hệ?',
+'Nếu có một ngày hoàn toàn tự do, bạn muốn dành nó như thế nào?',
+'Một kỷ niệm nhỏ nào vẫn khiến bạn mỉm cười?',
+'Bạn cảm thấy được quan tâm nhất qua hành động nào?',
+'Điều gì khiến bạn muốn tìm hiểu một người lâu hơn?'
+];
+const promptIndex=Math.floor(Date.now()/86400000)%dailyPrompts.length;
+const todayPrompt=dailyPrompts[promptIndex];
+$('discoverPrompt').textContent=todayPrompt;
+$('storyPrompt').textContent=todayPrompt;
+window.openDailyPrompt=()=>{const box=$('dailyAnswerBox');box.style.display='block';$('dailyAnswer').placeholder=todayPrompt+'\\n\\nCâu trả lời của mình là...';$('dailyAnswer').focus();box.scrollIntoView({behavior:'smooth',block:'center'});};
+window.closeDailyAnswer=()=>{$('dailyAnswerBox').style.display='none';$('dailyAnswerStatus').textContent='';};
+window.submitDailyAnswer=async()=>{const body=$('dailyAnswer').value.trim();if(!body){status('dailyAnswerStatus','Hãy viết câu trả lời trước khi đăng.','err');return;}status('dailyAnswerStatus','Đang đăng câu trả lời...');const {error}=await supabase.from('moments').insert({user_id:session.user.id,body:'✦ '+todayPrompt+'\\n\\n'+body});if(error){status('dailyAnswerStatus','Chưa đăng được: '+error.message,'err');return;}$('dailyAnswer').value='';status('dailyAnswerStatus','Đã đăng câu trả lời. Bạn vẫn ở trang Đồng điệu.','ok');};
+
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.id===id));if(id==='discover')loadMembers();if(id==='profile')loadProfile();if(id==='connections')loadConnections();if(id==='inbox')loadInbox();if(id==='moments')loadMoments();window.scrollTo(0,0)}
+window.go=go;
+window.toggleAuth=()=>{authMode=authMode==='signup'?'login':'signup';$('authTitle').textContent=authMode==='signup'?'Tạo tài khoản':'Đăng nhập';$('authSubmit').textContent=authMode==='signup'?'Tạo tài khoản AMORA':'Đăng nhập AMORA';$('toggleAuth').textContent=authMode==='signup'?'Đã có tài khoản?':'Tạo tài khoản mới';$('signupFields').style.display=authMode==='signup'?'block':'none';status('authStatus','')};
+window.submitAuth=async()=>{const email=$('email').value.trim(),password=$('password').value,name=$('name').value.trim();if(!email||password.length<8){status('authStatus','Nhập email hợp lệ và mật khẩu ít nhất 8 ký tự.','err');return}status('authStatus','Đang xử lý...');let r;if(authMode==='signup'){if(!name){status('authStatus','Vui lòng nhập tên hiển thị.','err');return}r=await supabase.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:'https://tainguyen1234.github.io/AMORA/v1.3/'}})}else r=await supabase.auth.signInWithPassword({email,password});if(r.error){status('authStatus',r.error.message,'err');return}if(!r.data.session){pendingEmail=email;$('resendConfirm').style.display='block';status('authStatus','Đăng ký đã nhận. Hãy kiểm tra email để xác minh. Nếu liên kết cũ báo lỗi, hãy gửi lại email xác minh tại đây.','ok');return}session=r.data.session;await boot()};
+window.resendConfirmation=async()=>{const email=pendingEmail||$('email').value.trim();if(!email){status('authStatus','Nhập email đã đăng ký trước.','err');return}status('authStatus','Đang gửi lại email...');const {error}=await supabase.auth.resend({type:'signup',email,options:{emailRedirectTo:'https://tainguyen1234.github.io/AMORA/v1.3/'}});if(error){status('authStatus',error.message,'err');return}pendingEmail=email;status('authStatus','Đã gửi lại email xác minh. Hãy mở email mới nhất.','ok')};
+async function boot(){const {data,error}=await supabase.from('profiles').select('*').eq('id',session.user.id).single();if(error){status('authStatus','Không tải được hồ sơ: '+error.message,'err');return}me=data;$('nav').style.display='flex';$('signOut').style.display='inline-block';go('discover')}
+window.logout=async()=>{await supabase.auth.signOut();session=null;me=null;$('nav').style.display='none';$('signOut').style.display='none';document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('auth').classList.add('active')};
+async function loadMembers(){if(!session)return;let q=supabase.from('profiles').select('id,display_name,city,bio,relationship_goal,interests,avatar_path,is_verified,birth_date').neq('id',session.user.id).eq('is_discoverable',true).limit(100);const city=$('cityFilter')?.value.trim()||'',goal=$('goalFilter')?.value||'',term=$('memberSearch')?.value.trim()||'';if(city)q=q.ilike('city','%'+city+'%');if(goal)q=q.eq('relationship_goal',goal);if(term)q=q.or('display_name.ilike.%'+term+'%,bio.ilike.%'+term+'%');const {data,error}=await q.order('created_at',{ascending:false});if(error){$('memberList').textContent=error.message;return}const count=data?.length||0;$('memberCount').textContent=count+' thành viên phù hợp';if(!count){$('memberList').innerHTML='<div class="empty-card"><strong>♡</strong>Chưa có hồ sơ phù hợp.<br><span class="tiny">Thử thay đổi bộ lọc hoặc quay lại sau nhé.</span></div>';return}const labels={serious:'Nghiêm túc',exploring:'Tìm hiểu tự nhiên',friendship:'Kết bạn trước'};
+const cards=await Promise.all(data.map(async p=>{
+ const shared=(p.interests||[]).filter(t=>(me?.interests||[]).includes(t));
+ const age=p.birth_date?Math.floor((Date.now()-new Date(p.birth_date+'T00:00:00').getTime())/31557600000):null;
+ let photo='';
+ if(p.avatar_path){const {data:photoData}=await supabase.storage.from('amora-avatars').createSignedUrl(p.avatar_path,3600);photo=photoData?.signedUrl||'';}
+ const photoMarkup=photo?'<img class="portrait-photo" src="'+esc(photo)+'" alt="Ảnh đại diện '+esc(p.display_name)+'" loading="lazy">':'<div class="portrait-placeholder"><span>♡</span><small>AMORA MEMBER</small></div>';
+ return '<article class="person"><div class="portrait">'+photoMarkup+'<div class="portrait-caption"><b>'+esc(p.display_name)+(age?', '+age:'')+(p.is_verified?' ✓':'')+'</b><small>⌖ '+esc(p.city||'Chưa thêm thành phố')+' · '+(labels[p.relationship_goal]||'Đang tìm hiểu')+'</small></div></div><div class="personbody"><p class="muted">'+esc(p.bio||'Thành viên đang hoàn thiện hồ sơ.')+'</p><div class="tags">'+(p.interests||[]).slice(0,8).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><div class="matchhint">✧ '+(shared.length?'Có '+shared.length+' sở thích chung: '+shared.slice(0,3).map(esc).join(', '):'Hãy bắt đầu bằng một điều bạn muốn tìm hiểu về họ')+'</div><div class="actions"><button class="btn soft" data-action="like" data-id="'+p.id+'">Quan tâm ♡</button><button class="btn ghost" data-action="report" data-id="'+p.id+'">Báo cáo</button><button class="btn ghost" data-action="block" data-id="'+p.id+'">Chặn</button></div></div></article>';
+}));
+$('memberList').innerHTML=cards.join('');
+$('memberList').onclick=ev=>{const b=ev.target.closest('button[data-action]');if(!b)return;const id=b.dataset.id;if(b.dataset.action==='like')sendLike(id);if(b.dataset.action==='report')reportUser(id);if(b.dataset.action==='block')blockUser(id);};
+}
+window.resetDiscovery=()=>{$('memberSearch').value='';$('cityFilter').value='';$('goalFilter').value='';loadMembers()};
+window.sendLike=async id=>{const {error}=await supabase.from('likes').insert({sender_id:session.user.id,recipient_id:id});if(error){alert(error.code==='23505'?'Bạn đã gửi lời quan tâm trước đó.':'Chưa gửi được lời quan tâm: '+error.message);return}alert('Đã gửi lời quan tâm. Khi người ấy quan tâm lại, hai bạn sẽ kết nối.');await loadConnections()};
+window.reportUser=async id=>{const reason=prompt('Lý do báo cáo (ít nhất 5 ký tự):');if(!reason||reason.trim().length<5)return;const {error}=await supabase.from('reports').insert({reporter_id:session.user.id,reported_user_id:id,reason:reason.trim()});alert(error?'Không gửi được báo cáo: '+error.message:'Đã gửi báo cáo. Cảm ơn bạn đã giúp cộng đồng an toàn hơn.')};
+window.blockUser=async id=>{if(!confirm('Chặn thành viên này?'))return;const {error}=await supabase.from('blocks').insert({blocker_id:session.user.id,blocked_id:id});alert(error?'Không thể chặn: '+error.message:'Đã chặn thành viên.');loadMembers()};
+async function loadProfile(){if(!session)return;const {data,error}=await supabase.from('profiles').select('*').eq('id',session.user.id).single();if(error)return status('profileStatus',error.message,'err');me=data;$('displayName').value=data.display_name||'';$('birthDate').value=data.birth_date||'';$('profileCity').value=data.city||'';$('bio').value=data.bio||'';$('goal').value=data.relationship_goal||'serious';$('interests').value=(data.interests||[]).join(', ');$('profileLabel').textContent=data.display_name;let av=$('avatar');if(data.avatar_path){const {data:u}=await supabase.storage.from('amora-avatars').createSignedUrl(data.avatar_path,3600);av.innerHTML=u?.signedUrl?'<img src="'+u.signedUrl+'">':esc(data.display_name.slice(0,1))}else av.textContent=(data.display_name||'A').slice(0,1)}
+window.saveProfile=async()=>{const birth=$('birthDate').value;if(birth&&new Date(birth+'T00:00:00')>new Date(new Date().setFullYear(new Date().getFullYear()-18))){status('profileStatus','AMORA chỉ dành cho người từ đủ 18 tuổi.','err');return}const patch={display_name:$('displayName').value.trim(),birth_date:birth||null,city:$('profileCity').value.trim(),bio:$('bio').value.trim(),relationship_goal:$('goal').value,interests:$('interests').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,20),updated_at:new Date().toISOString()};const {error}=await supabase.from('profiles').update(patch).eq('id',session.user.id);if(error){status('profileStatus',error.message,'err');return}const file=$('avatarFile').files[0];if(file){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){status('profileStatus','Ảnh phải là JPG, PNG hoặc WebP và tối đa 5 MB.','err');return}const path=session.user.id+'/'+Date.now()+'.'+(file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg');const up=await supabase.storage.from('amora-avatars').upload(path,file,{upsert:false,contentType:file.type});if(up.error){status('profileStatus','Lưu hồ sơ được nhưng tải ảnh lỗi: '+up.error.message,'err');return}const upd=await supabase.from('profiles').update({avatar_path:path}).eq('id',session.user.id);if(upd.error){status('profileStatus','Ảnh đã tải nhưng chưa cập nhật hồ sơ: '+upd.error.message,'err');return}}status('profileStatus','Đã lưu hồ sơ trực tuyến.','ok');loadProfile()};
+window.toggleDiscoverable=async()=>{const next=!me.is_discoverable;const {error}=await supabase.from('profiles').update({is_discoverable:next}).eq('id',session.user.id);status('privacyStatus',error?error.message:(next?'Hồ sơ đang hiển thị.':'Hồ sơ đã ẩn khỏi khám phá.'),error?'err':'ok');if(!error)me.is_discoverable=next};
+async function loadConnections(){
+ if(!session)return;
+ const sent=await supabase.from('likes').select('recipient_id,created_at').eq('sender_id',session.user.id).order('created_at',{ascending:false});
+ const incoming=await supabase.from('likes').select('sender_id,created_at').eq('recipient_id',session.user.id).order('created_at',{ascending:false});
+ if(sent.error){$('sentList').innerHTML='<div class="status err">'+esc(sent.error.message)+'</div>';}
+ else if(!sent.data.length){$('sentList').innerHTML='<div class="empty">Bạn chưa gửi lời quan tâm.</div>';}
+ else{
+  const ids=[...new Set(sent.data.map(x=>x.recipient_id))];
+  const people=await supabase.from('profiles').select('id,display_name,city').in('id',ids);
+  const map=Object.fromEntries((people.data||[]).map(p=>[p.id,p]));
+  $('sentList').innerHTML=sent.data.map(x=>'<div class="row"><div class="info"><b>'+esc(map[x.recipient_id]?.display_name||'Thành viên AMORA')+'</b><p>Đã gửi lời quan tâm · '+new Date(x.created_at).toLocaleDateString('vi-VN')+'</p></div></div>').join('');
+ }
+ if(incoming.error){$('receivedList').innerHTML='<div class="status err">Không tải được lời nhận: '+esc(incoming.error.message)+'<p class="tiny">Cần cấp quyền đọc lời quan tâm cho cả người gửi và người nhận trong Supabase.</p></div>';}
+ else if(!incoming.data.length){$('receivedList').innerHTML='<div class="empty">Chưa có lời quan tâm mới.</div>';}
+ else{
+  const ids=[...new Set(incoming.data.map(x=>x.sender_id))];
+  const people=await supabase.from('profiles').select('id,display_name,city,bio').in('id',ids);
+  if(people.error){$('receivedList').textContent=people.error.message;}
+  else{
+   const map=Object.fromEntries((people.data||[]).map(p=>[p.id,p]));
+   $('receivedList').innerHTML=incoming.data.map(x=>{const p=map[x.sender_id]||{};return '<div class="request-card"><b>'+esc(p.display_name||'Thành viên AMORA')+'</b><p class="tiny">'+esc(p.city||'')+' · '+new Date(x.created_at).toLocaleDateString('vi-VN')+'</p>'+(p.bio?'<p class="tiny">'+esc(p.bio)+'</p>':'')+'<button class="btn full" data-accept-interest="'+x.sender_id+'">Quan tâm lại để kết nối ♡</button></div>';}).join('');
+   $('receivedList').onclick=ev=>{const b=ev.target.closest('[data-accept-interest]');if(b)acceptInterest(b.dataset.acceptInterest,b);};
+  }
+ }
+ const m=await supabase.from('matches').select('id,user_a,user_b,created_at').or('user_a.eq.'+session.user.id+',user_b.eq.'+session.user.id);
+ if(m.error){$('matchList').textContent=m.error.message;}
+ else{
+  $('matchList').innerHTML=m.data.length?m.data.map(x=>'<div class="row"><div class="info"><b>Kết nối AMORA</b><p>Hai người đã quan tâm lẫn nhau</p></div><button class="btn" data-open-match="'+x.id+'">Nhắn tin</button></div>').join(''):'<div class="empty">Chưa có kết nối hai chiều.</div>';
+  $('matchList').onclick=ev=>{const b=ev.target.closest('[data-open-match]');if(b)openMatch(b.dataset.openMatch);};
+ }
+}
+window.acceptInterest=async(id,btn)=>{
+ if(btn){btn.disabled=true;btn.textContent='Đang kết nối...';}
+ const {error}=await supabase.from('likes').insert({sender_id:session.user.id,recipient_id:id});
+ if(error&&error.code!=='23505'){
+  if(btn){btn.disabled=false;btn.textContent='Thử lại';}
+  $('receivedList').insertAdjacentHTML('afterbegin','<div class="status err">Chưa kết nối được: '+esc(error.message)+'</div>');
+  return;
+ }
+ await loadConnections();
+ alert('Hai bạn đã quan tâm lẫn nhau. Nếu kết nối được tạo, cuộc trò chuyện sẽ xuất hiện trong Hộp thư.');
+};async function loadInbox(){
+ if(!session)return;
+ $('inboxList').innerHTML='<div class="empty">Đang tải kết nối...</div>';
+ const {data,error}=await supabase.from('matches').select('id,user_a,user_b,created_at').or('user_a.eq.'+session.user.id+',user_b.eq.'+session.user.id).order('created_at',{ascending:false});
+ if(error){$('inboxList').innerHTML='<div class="status err">Không tải được cuộc trò chuyện: '+esc(error.message)+'</div>';return;}
+ if(!data?.length){$('inboxList').innerHTML='<div class="empty-card"><strong>♡</strong>Chưa có cuộc trò chuyện nào.<br><span class="tiny">Khi hai người cùng quan tâm và tạo kết nối hai chiều, người ấy sẽ xuất hiện tại đây.</span></div>';return;}
+ const peerIds=data.map(m=>m.user_a===session.user.id?m.user_b:m.user_a);
+ const people=await supabase.from('profiles').select('id,display_name,city,avatar_path').in('id',peerIds);
+ if(people.error){$('inboxList').innerHTML='<div class="status err">Đã có kết nối nhưng chưa tải được hồ sơ: '+esc(people.error.message)+'</div>';return;}
+ const map=Object.fromEntries((people.data||[]).map(p=>[p.id,p]));
+ const rows=await Promise.all(data.map(async m=>{
+  const peerId=m.user_a===session.user.id?m.user_b:m.user_a,p=map[peerId]||{};
+  let photo='';if(p.avatar_path){const {data:u}=await supabase.storage.from('amora-avatars').createSignedUrl(p.avatar_path,3600);photo=u?.signedUrl||'';}
+  const avatar=photo?'<img src="'+esc(photo)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':'♡';
+  return '<div class="row"><div class="avatar">'+avatar+'</div><div class="info"><b>'+esc(p.display_name||'Thành viên AMORA')+'</b><p>'+esc(p.city||'Đã kết nối với bạn')+' · Trò chuyện riêng tư</p></div><button class="btn" data-open-chat="'+m.id+'">Nhắn tin</button></div>';
+ }));
+ $('inboxList').innerHTML=rows.join('');
+ $('inboxList').onclick=ev=>{const b=ev.target.closest('[data-open-chat]');if(b)openMatch(b.dataset.openChat);};
+}
+window.openMatch=async id=>{
+ activeMatch=id;status('chatStatus','Đang mở cuộc trò chuyện...');
+ const {data:m,error}=await supabase.from('matches').select('user_a,user_b').eq('id',id).single();
+ if(error){status('chatStatus','Không mở được kết nối: '+error.message,'err');return;}
+ const peerId=m.user_a===session.user.id?m.user_b:m.user_a;
+ const {data:p}=await supabase.from('profiles').select('display_name').eq('id',peerId).maybeSingle();
+ $('chatTitle').textContent=p?.display_name?'Trò chuyện với '+p.display_name:'Trò chuyện AMORA';
+ go('chat');await loadMessages();
+ if(activeChannel)await supabase.removeChannel(activeChannel);
+ activeChannel=supabase.channel('amora-match-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'match_id=eq.'+id},payload=>{if(payload.new.sender_id!==session.user.id&&activeMatch===id)loadMessages()}).subscribe();
+};
+async function loadMessages(){
+ if(!session||!activeMatch)return;
+ const id=activeMatch;
+ const {data,error}=await supabase.from('messages').select('*').eq('match_id',id).order('created_at',{ascending:true});
+ if(id!==activeMatch)return;
+ $('chatMessages').innerHTML=error?'<div class="status err">Không tải được tin nhắn: '+esc(error.message)+'</div>':(data||[]).map(m=>'<div class="chatbubble '+(m.sender_id===session.user.id?'me':'')+'">'+esc(m.body)+'</div>').join('')||'<div class="empty">Hãy gửi lời chào đầu tiên.</div>';
+}
+window.sendMessage=async()=>{
+ const body=$('chatBody').value.trim();
+ if(!body){status('chatStatus','Nhập nội dung tin nhắn trước khi gửi.','err');return;}
+ if(!activeMatch){status('chatStatus','Chưa chọn cuộc trò chuyện.','err');return;}
+ const btn=document.querySelector('.chatinput button');
+ if(btn){btn.disabled=true;btn.textContent='Đang gửi...';}
+ status('chatStatus','Đang gửi tin nhắn...');
+ try{
+  const {error}=await supabase.from('messages').insert({match_id:activeMatch,sender_id:session.user.id,body});
+  if(error){status('chatStatus','Gửi chưa thành công ('+error.code+'): '+error.message,'err');return;}
+  $('chatBody').value='';
+  status('chatStatus','Đã gửi tin nhắn.','ok');
+  await loadMessages();
+ }catch(e){status('chatStatus','Lỗi kết nối: '+(e.message||'Không xác định'),'err');}
+ finally{if(btn){btn.disabled=false;btn.textContent='Gửi';}}
+};
+window.publishMoment=async()=>{const body=$('momentBody').value.trim();if(!body){status('momentStatus','Hãy viết một vài dòng trước khi chia sẻ.','err');return}const fullBody='✦ '+todayPrompt+'\n\n'+body;status('momentStatus','Đang chia sẻ câu chuyện...');const {error}=await supabase.from('moments').insert({user_id:session.user.id,body:fullBody});if(error){status('momentStatus','Chưa chia sẻ được: '+error.message,'err');return}$('momentBody').value='';status('momentStatus','Câu chuyện của bạn đã được chia sẻ.','ok');await loadMoments()};
+async function loadMoments(){if(!session)return;const {data,error}=await supabase.from('moments').select('id,user_id,body,created_at,profiles(display_name,city,avatar_path)').order('created_at',{ascending:false}).limit(50);if(error){$('momentFeed').textContent=error.message;return}if(!data.length){$('momentFeed').innerHTML='<div class="empty-card"><strong>♡</strong>Chưa có câu chuyện nào.<br><span class="tiny">Hãy là người đầu tiên chia sẻ điều chân thật.</span></div>';return}const stories=await Promise.all(data.map(async p=>{let photo='';if(p.profiles?.avatar_path){const {data:u}=await supabase.storage.from('amora-avatars').createSignedUrl(p.profiles.avatar_path,3600);photo=u?.signedUrl||'';}const avatar=photo?'<img class="story-photo" src="'+esc(photo)+'" alt="">':'<div class="avatar">♡</div>';const body=String(p.body||'');const parts=body.split('\n\n');const hasPrompt=body.startsWith('✦ ');return '<article class="story-card"><div class="story-author">'+avatar+'<div><b>'+esc(p.profiles?.display_name||'Thành viên AMORA')+'</b><span class="tiny">'+esc(p.profiles?.city||'AMORA member')+' · '+new Date(p.created_at).toLocaleDateString('vi-VN')+'</span></div></div>'+(hasPrompt?'<div class="story-prompt-label">'+esc(parts[0].replace('✦ ','').slice(0,100))+'</div>':'')+'<div class="story-body">'+esc(hasPrompt?parts.slice(1).join('\n\n'):body)+'</div><div class="story-footer"><span class="tiny">Một chia sẻ từ cộng đồng</span>'+(p.user_id!==session.user.id?'<button class="btn soft" data-story-like="'+p.user_id+'">Quan tâm người viết ♡</button>':'<span class="tiny">Câu chuyện của bạn</span>')+'</div></article>'}));$('momentFeed').innerHTML=stories.join('');$('momentFeed').onclick=ev=>{const b=ev.target.closest('[data-story-like]');if(b)sendLike(b.dataset.storyLike)};}
+supabase.auth.onAuthStateChange((_event,s)=>{if(s&&!session){session=s;boot()}});
+const {data:{session:s}}=await supabase.auth.getSession();if(s){session=s;await boot()}
+
+} catch(e) {
+const box=document.getElementById('authStatus');
+if(box){box.textContent='AMORA chưa khởi động được: '+(e.message||'Lỗi không xác định');box.className='status err';}
+console.error('AMORA startup error',e);
+}
+})();
+</script></body></html>
