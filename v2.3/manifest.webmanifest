@@ -1,0 +1,25 @@
+{
+  "id": "/AMORA/v2.3/",
+  "name": "AMORA — The Art of Real Connection",
+  "short_name": "AMORA",
+  "description": "Kết nối chân thành, bắt đầu từ những điều thật lòng.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f3ef",
+  "theme_color": "#f7f5f2",
+  "categories": [
+    "lifestyle",
+    "social"
+  ],
+  "icons": [
+    {
+      "src": "icons/amora.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
