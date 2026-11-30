@@ -222,12 +222,7 @@ const dailyPrompts=[
 ];
 const promptIndex=Math.floor(Date.now()/86400000)%dailyPrompts.length;
 const todayPrompt=dailyPrompts[promptIndex];
-$('discoverPrompt').textContent=todayPrompt;
 $('storyPrompt').textContent=todayPrompt;
-window.openDailyPrompt=()=>{const box=$('dailyAnswerBox');box.style.display='block';$('dailyAnswer').placeholder=todayPrompt+'\\n\\nCâu trả lời của mình là...';$('dailyAnswer').focus();box.scrollIntoView({behavior:'smooth',block:'center'});};
-window.closeDailyAnswer=()=>{$('dailyAnswerBox').style.display='none';$('dailyAnswerStatus').textContent='';};
-window.submitDailyAnswer=async()=>{const body=$('dailyAnswer').value.trim();if(!body){status('dailyAnswerStatus','Hãy viết câu trả lời trước khi đăng.','err');return;}status('dailyAnswerStatus','Đang đăng câu trả lời...');const {error}=await supabase.from('moments').insert({user_id:session.user.id,body:'✦ '+todayPrompt+'\\n\\n'+body});if(error){status('dailyAnswerStatus','Chưa đăng được: '+error.message,'err');return;}$('dailyAnswer').value='';status('dailyAnswerStatus','Đã đăng câu trả lời. Bạn vẫn ở trang Đồng điệu.','ok');};
-
 function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.id===id));if(id==='discover')loadMembers();if(id==='profile')loadProfile();if(id==='connections')loadConnections();if(id==='inbox')loadInbox();if(id==='moments')loadMoments();window.scrollTo(0,0)}
 window.go=go;
 window.toggleAuth=()=>{authMode=authMode==='signup'?'login':'signup';$('authTitle').textContent=authMode==='signup'?'Tạo tài khoản':'Đăng nhập';$('authSubmit').textContent=authMode==='signup'?'Tạo tài khoản AMORA':'Đăng nhập AMORA';$('toggleAuth').textContent=authMode==='signup'?'Đã có tài khoản?':'Tạo tài khoản mới';$('signupFields').style.display=authMode==='signup'?'block':'none';status('authStatus','')};
