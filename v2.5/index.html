@@ -403,9 +403,9 @@ async function loadMembers(){
  const labels={serious:'Nghiêm túc',exploring:'Tìm hiểu tự nhiên',friendship:'Kết bạn trước'};
  const cards=await Promise.all(data.map(async p=>{
   const shared=(p.interests||[]).filter(t=>(me?.interests||[]).includes(t));
-  const age=p.birth_date?Math.floor((Date.now()-new Date(p.birth_date+'T00:00:00').getTime())/31557600000):null;
-  let photo='';if(p.avatar_path){const {data:photoData}=await supabase.storage.from('amora-avatars').createSignedUrl(p.avatar_path,3600);photo=photoData?.signedUrl||'';}
-  const photoMarkup=photo?'<img class="portrait-photo" src="'+esc(photo)+'" alt="Ảnh đại diện '+esc(p.display_name)+'" loading="lazy">':'<div class="portrait-placeholder"><span>♡</span><small>AMORA MEMBER</small></div>';
+  const age=null;
+  let photo='';
+  const photoMarkup=photo?'<img class="portrait-photo" src="'+esc(photo)+'" alt="Ảnh đại diện '+'Thành viên AMORA'+'" loading="lazy">':'<div class="portrait-placeholder"><span>♡</span><small>AMORA MEMBER</small></div>';
   const isMatched=matched.has(p.id);
   let cardActions='',matchInfo='';
   if(isMatched){
@@ -417,10 +417,10 @@ async function loadMembers(){
    cardActions=interestAction+'<button class="btn ghost" data-action="report" data-id="'+p.id+'">Báo cáo</button><button class="btn ghost" data-action="block" data-id="'+p.id+'">Chặn</button>';
   }
   if(isMatched){
-   const miniAvatar=photo?'<img src="'+esc(photo)+'" alt="" loading="lazy">':'<span>♡</span>';
-   return '<article class="connected-member"><div class="connected-avatar">'+miniAvatar+'</div><div class="connected-details"><b>'+esc(p.display_name)+(age?', '+age:'')+(p.is_verified?' ✓':'')+'</b><small>'+esc(p.city||'Chưa thêm thành phố')+' · '+(labels[p.relationship_goal]||'Đang tìm hiểu')+'</small><span class="connection-compact">♡ Đã kết nối</span></div><div class="connected-quick-actions"><button class="btn" data-action="chat" data-match="'+matchByPeer.get(p.id)+'">Nhắn tin</button><button class="linkbtn" data-action="report" data-id="'+p.id+'">⋯</button></div></article>';
+   const miniAvatar='<span>♡</span>';
+   return '<article class="connected-member"><div class="connected-avatar">'+miniAvatar+'</div><div class="connected-details"><b>'+'Thành viên AMORA'+(age?', '+age:'')+(p.is_verified?' ✓':'')+'</b><small>'+'Khu vực ẩn'+' · '+(labels[p.relationship_goal]||'Đang tìm hiểu')+'</small><span class="connection-compact">♡ Đã kết nối</span></div><div class="connected-quick-actions"><button class="btn" data-action="chat" data-match="'+matchByPeer.get(p.id)+'">Nhắn tin</button><button class="linkbtn" data-action="report" data-id="'+p.id+'">⋯</button></div></article>';
   }
-  return '<article class="person"><div class="portrait">'+photoMarkup+'<div class="portrait-caption"><b>'+esc(p.display_name)+(age?', '+age:'')+(p.is_verified?' ✓':'')+'</b><small>⌖ '+esc(p.city||'Chưa thêm thành phố')+' · '+(labels[p.relationship_goal]||'Đang tìm hiểu')+'</small></div></div><div class="personbody"><p class="muted">'+esc(p.bio||'Thành viên đang hoàn thiện hồ sơ.')+'</p><div class="tags">'+(p.interests||[]).slice(0,8).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+matchInfo+'<div class="actions">'+cardActions+'</div></div></article>';
+  return '<article class="person"><div class="portrait">'+photoMarkup+'<div class="portrait-caption"><b>'+'Thành viên AMORA'+(age?', '+age:'')+(p.is_verified?' ✓':'')+'</b><small>⌖ '+'Khu vực ẩn'+' · '+(labels[p.relationship_goal]||'Đang tìm hiểu')+'</small></div></div><div class="personbody"><p class="muted">'+'Một người đang tìm kiếm sự đồng điệu qua những điều chân thật.'+'</p><div class="tags">'+(p.interests||[]).slice(0,8).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+matchInfo+'<div class="actions">'+cardActions+'</div></div></article>';
  }));
  $('memberList').innerHTML=cards.join('');
  $('memberList').onclick=ev=>{const b=ev.target.closest('button[data-action]');if(!b)return;const id=b.dataset.id;if(b.dataset.action==='like')sendLike(id);if(b.dataset.action==='report')reportUser(id);if(b.dataset.action==='block')blockUser(id);if(b.dataset.action==='chat'&&b.dataset.match)openMatch(b.dataset.match);};
@@ -462,9 +462,9 @@ window.acceptInterest=async(id,btn)=>{
  const map=Object.fromEntries((people.data||[]).map(p=>[p.id,p]));
  const rows=await Promise.all(data.map(async m=>{
   const peerId=m.user_a===session.user.id?m.user_b:m.user_a,p=map[peerId]||{};
-  let photo='';if(p.avatar_path){const {data:u}=await supabase.storage.from('amora-avatars').createSignedUrl(p.avatar_path,3600);photo=u?.signedUrl||'';}
+  let photo='';
   const avatar=photo?'<img src="'+esc(photo)+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':'♡';
-  return '<div class="row"><div class="avatar">'+avatar+'</div><div class="info"><b>'+esc(p.display_name||'Thành viên AMORA')+'</b><p>'+esc(p.city||'Đã kết nối với bạn')+' · Trò chuyện riêng tư</p></div><button class="btn" data-open-chat="'+m.id+'">Nhắn tin</button></div>';
+  return '<div class="row"><div class="avatar">'+avatar+'</div><div class="info"><b>'+esc('Kết nối AMORA')+'</b><p>'+esc('Danh tính đang ẩn')+' · Trò chuyện riêng tư</p></div><button class="btn" data-open-chat="'+m.id+'">Nhắn tin</button></div>';
  }));
  $('inboxList').innerHTML=rows.join('');
  $('inboxList').onclick=ev=>{const b=ev.target.closest('[data-open-chat]');if(b)openMatch(b.dataset.openChat);};
